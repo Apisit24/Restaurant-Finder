@@ -35,3 +35,12 @@ export const upsert = async (keyword: string, responseData: object): Promise<voi
             updated_at = NOW()
     `;
 };
+export const findAll = async (): Promise<string[]> => {
+    const result = await sql/* sql */`
+        SELECT keyword FROM search_caches
+        ORDER BY updated_at DESC
+        LIMIT 5
+    `;
+
+    return result.map((r: any) => r.keyword);
+};

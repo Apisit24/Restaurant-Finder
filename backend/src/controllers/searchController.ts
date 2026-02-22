@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { findByKeyword, upsert } from "../models/searchModel";
+import { findByKeyword, upsert, findAll } from "../models/searchModel";
 import axios from "axios";
 
 export const search = async (req: Request, res: Response): Promise<void> => {
@@ -38,6 +38,16 @@ export const search = async (req: Request, res: Response): Promise<void> => {
         });
     } catch (error) {
         console.error("Search error:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
+};
+
+export const searchHistory = async (_req: Request, res: Response): Promise<void> => {
+    try {
+        const history = await findAll();
+        res.json(history);
+    } catch (error) {
+        console.error("Search history error:", error);
         res.status(500).json({ error: "Internal server error" });
     }
 };
