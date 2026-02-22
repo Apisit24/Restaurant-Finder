@@ -61,12 +61,12 @@ const RestaurantList = ({ results, isLoading, error }: RestaurantListProps) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {isLoading ? (
                 <>
-                    {[...Array(6)].map((_, i) => (
+                    {[...Array(6)]?.map((_, i) => (
                         <SkeletonCard key={i} />
                     ))}
                 </>
             ) : results?.length > 0 ? (
-                results.map((restaurant, index) => (
+                results?.map((restaurant, index) => (
                     <RestaurantCard key={`${restaurant.title}-${index}`} restaurant={restaurant} />
                 ))
             ) : (

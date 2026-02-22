@@ -10,7 +10,7 @@ const StarRating = ({ rating, reviews }: { rating: number; reviews: number }) =>
 
     return (
         <div className="flex items-center gap-1">
-            {[...Array(5)].map((_, i) => (
+            {[...Array(5)]?.map((_, i) => (
                 <svg
                     key={i}
                     className={`w-4 h-4 ${i < fullStars
@@ -36,7 +36,7 @@ const RestaurantCard = ({ restaurant }: RestaurantCardProps) => {
         <div className="group bg-white border border-slate-100 rounded-2xl overflow-hidden hover:border-brand-orange-light/20 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand-orange/5">
             {/* Thumbnail */}
             <div className="relative h-48 overflow-hidden bg-slate-50">
-                {restaurant.thumbnail ? (
+                {restaurant?.thumbnail ? (
                     <img
                         src={`http://localhost:3000/search/image?url=${encodeURIComponent(restaurant.thumbnail)}`}
                         alt={restaurant.title}
@@ -52,14 +52,14 @@ const RestaurantCard = ({ restaurant }: RestaurantCardProps) => {
                 )}
 
                 {/* Price badge */}
-                {restaurant.price && (
+                {restaurant?.price && (
                     <span className="absolute top-3 right-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm text-brand-orange text-xs font-bold rounded-lg border border-slate-100/50 shadow-sm">
                         {restaurant.price}
                     </span>
                 )}
 
                 {/* Open state badge */}
-                {restaurant.open_state && (
+                {restaurant?.open_state && (
                     <span className="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm text-xs font-semibold rounded-lg border border-slate-100/50 shadow-sm text-brand-orange-light">
                         {restaurant.open_state}
                     </span>
@@ -69,7 +69,7 @@ const RestaurantCard = ({ restaurant }: RestaurantCardProps) => {
             {/* Content */}
             <div className="p-5">
                 {/* Type tag */}
-                {restaurant.type && (
+                {restaurant?.type && (
                     <span className="text-[10px] bg-brand-orange/10 text-brand-orange px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
                         {restaurant.type}
                     </span>
@@ -81,7 +81,7 @@ const RestaurantCard = ({ restaurant }: RestaurantCardProps) => {
                 </h3>
 
                 {/* Rating */}
-                {restaurant.rating && (
+                {restaurant?.rating && (
                     <div className="mt-2">
                         <StarRating rating={restaurant.rating} reviews={restaurant.reviews} />
                     </div>
@@ -98,7 +98,7 @@ const RestaurantCard = ({ restaurant }: RestaurantCardProps) => {
 
                 {/* Phone & Website */}
                 <div className="mt-4 pt-4 border-t border-slate-100 flex items-center gap-4">
-                    {restaurant.phone && (
+                    {restaurant?.phone && (
                         <a
                             href={`tel:${restaurant.phone}`}
                             className="text-sm font-medium text-slate-500 hover:text-brand-orange transition-colors flex items-center gap-1.5"
@@ -109,7 +109,7 @@ const RestaurantCard = ({ restaurant }: RestaurantCardProps) => {
                             {restaurant.phone}
                         </a>
                     )}
-                    {restaurant.website && (
+                    {restaurant?.website && (
                         <a
                             href={restaurant.website}
                             target="_blank"
