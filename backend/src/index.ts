@@ -9,8 +9,6 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 3000;
 
-testConnection();
-
 app.use(corsMiddleware);
 app.use(express.json());
 
