@@ -11,6 +11,7 @@ export interface Restaurant {
         latitude: number;
         longitude: number;
     };
+    place_id: string;
     open_state: string | null;
     price: string | null;
 }

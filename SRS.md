@@ -28,21 +28,21 @@
 
 ## 3. ส่วนของ Frontend (Clean Architecture)
 
-- [ ] **View (JSX/TSX):** รับผิดชอบเฉพาะการแสดงผล UI เท่านั้น (No business logic)
-- [ ] **ViewModel (Hooks/Redux):** จัดการ State, Side Effects และ Logic ของ UI
-- [ ] **Feature: Search & List:**
+- [x] **View (JSX/TSX):** รับผิดชอบเฉพาะการแสดงผล UI เท่านั้น (No business logic)
+- [x] **ViewModel (Hooks/Redux):** จัดการ State, Side Effects และ Logic ของ UI
+- [x] **Feature: Search & List:**
   - Search Bar: ค้นหาคำว่า "Bang Sue" ครั้งแรกโดยอัตโนมัติ
   - Restaurant List: แสดงข้อมูลร้านอาหาร (ชื่อ, รูปภาพ, คะแนน, ที่อยู่)
   - Loading State & Empty State
-- [ ] **Cache Indicator:** แสดงผลให้ผู้ใช้ทราบว่าข้อมูลมาจาก Cache หรือ Live API
+- [x] **Cache Indicator:** แสดงผลให้ผู้ใช้ทราบว่าข้อมูลมาจาก Cache หรือ Live API
 
 ---
 
 ## 4. ส่วนของ Backend & API (Clean Architecture)
 
-- [ ] **Data Layer:** รับผิดชอบการติดต่อกับ Database (Postgres) หรือ External API
-- [ ] **Domain Layer:** จัดการ Business Logic เช่นการคำนวณอายุของ Cache
-- [ ] **Caching Logic:**
+- [x] **Data Layer:** รับผิดชอบการติดต่อกับ Database (Postgres) หรือ External API
+- [x] **Domain Layer:** จัดการ Business Logic เช่นการคำนวณอายุของ Cache
+- [x] **Caching Logic:**
   1. ตรวจสอบใน Database ก่อน (Cache Hit?)
   2. หากไม่มี (Cache Miss) ให้เรียก External API และบันทึกลง Database
   3. ส่งข้อมูลกลับไปยัง Frontend
@@ -51,8 +51,8 @@
 
 ## 5. ส่วนของ Database (PostgreSQL)
 
-- [ ] **Migration Files:** ต้องมีไฟล์ `.sql` สำหรับสร้างตารางพร้อม **Comments** กำกับทุก Table/Column
-- [ ] **การออกแบบตาราง:**
+- [x] **Migration Files:** ต้องมีไฟล์ `.sql` สำหรับสร้างตารางพร้อม **Comments** กำกับทุก Table/Column
+- [x] **การออกแบบตาราง:**
 
 ### Table: `search_caches`
 
@@ -71,5 +71,5 @@
 
 ## 6. สิ่งที่ต้องส่งมอบ (Deliverables)
 
-- [ ] อัปโหลดโค้ดขึ้น Git Repository
-- [ ] README.md ครบถ้วนทั้ง Backend และ Frontend (Setup, Run, Frameworks, Known issues)
+- [x] อัปโหลดโค้ดขึ้น Git Repository
+- [x] README.md ครบถ้วนทั้ง Backend และ Frontend (Setup, Run, Frameworks, Known issues)
