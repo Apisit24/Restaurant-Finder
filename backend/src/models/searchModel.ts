@@ -25,14 +25,13 @@ export const findByKeyword = async (keyword: string): Promise<SearchCache | null
 
 export const upsert = async (keyword: string, responseData: object): Promise<void> => {
     const normalizedKeyword = keyword.toLowerCase().trim();
-    const jsonData = JSON.stringify(responseData);
 
     await sql/* sql */`
         INSERT INTO search_caches (keyword, response_data, created_at, updated_at)
-        VALUES (${normalizedKeyword}, ${jsonData}::jsonb, NOW(), NOW())
+        VALUES (${normalizedKeyword}, ${responseData as any}, NOW(), NOW())
         ON CONFLICT (keyword)
         DO UPDATE SET
-            response_data = ${jsonData}::jsonb,
+            response_data = ${responseData as any},
             updated_at = NOW()
     `;
 };
