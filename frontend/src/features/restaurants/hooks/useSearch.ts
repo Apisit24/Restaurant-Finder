@@ -1,55 +1,55 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import type { Restaurant } from '../types';
-import { searchRestaurants } from '../services/searchService';
+import { searchRestaurants, getSearchHistory } from '../services/searchService';
 
-interface UseSearchReturn {
-    keyword: string;
-    setKeyword: (keyword: string) => void;
-    results: Restaurant[];
-    source: 'cache' | 'api' | null;
-    isLoading: boolean;
-    error: string | null;
-    handleSearch: (searchKeyword?: string) => void;
-}
-
-const DEFAULT_KEYWORD = 'Bang Sue';
-
-export const useSearch = (): UseSearchReturn => {
-    const [keyword, setKeyword] = useState(DEFAULT_KEYWORD);
+export const useSearch = () => {
+    const [keyword, setKeyword] = useState('Bang Sue');
     const [results, setResults] = useState<Restaurant[]>([]);
+    const [history, setHistory] = useState<string[]>([]);
     const [source, setSource] = useState<'cache' | 'api' | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const handleSearch = useCallback(async (searchKeyword?: string) => {
+    const loadHistory = async () => {
+        try {
+            const data = await getSearchHistory();
+            setHistory(data);
+        } catch (err) {
+            console.error('Failed to load search history:', err);
+        }
+    };
+
+    const handleSearch = async (searchKeyword?: string) => {
         const query = searchKeyword ?? keyword;
         if (!query.trim()) return;
 
         setIsLoading(true);
         setError(null);
-
         try {
-            const response = await searchRestaurants(query);
-            setResults(response.data.results);
-            setSource(response.source);
+            const data = await searchRestaurants(query);
+            setResults(data.data.results);
+            setSource(data.source);
+            if (searchKeyword) setKeyword(searchKeyword);
+            // Refresh history after search
+            loadHistory();
         } catch (err) {
-            const message = err instanceof Error ? err.message : 'Failed to search restaurants';
-            setError(message);
-            setResults([]);
-            setSource(null);
+            setError('Failed to fetch restaurants. Please try again.');
+            console.error(err);
         } finally {
             setIsLoading(false);
         }
-    }, [keyword]);
+    };
 
     useEffect(() => {
-        handleSearch(DEFAULT_KEYWORD);
+        handleSearch();
+        loadHistory();
     }, []);
 
     return {
         keyword,
         setKeyword,
         results,
+        history,
         source,
         isLoading,
         error,

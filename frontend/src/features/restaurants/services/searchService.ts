@@ -12,3 +12,8 @@ export const searchRestaurants = async (keyword: string): Promise<SearchResponse
     });
     return data;
 };
+
+export const getSearchHistory = async (): Promise<string[]> => {
+    const { data } = await api.get<string[]>('/search/history');
+    return data;
+};
