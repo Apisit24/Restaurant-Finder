@@ -1,9 +1,8 @@
-import { Router, Request, Response } from "express";
+import { Router } from "express";
+import { search } from "../controllers/searchController";
 
-const router: Router = Router();
+const searchRoute: Router = Router();
 
-router.get("/search", (req: Request, res: Response) => {
-    res.send("Search");
-});
+searchRoute.get("/", search);
 
-export default router;
+export default searchRoute;
